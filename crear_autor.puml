@@ -1,0 +1,24 @@
+@startuml
+actor Administrador
+
+participant "GestorAutores" as GA
+participant "Autor" as A
+database "RepositorioAutores" as RA
+
+Administrador -> GA : crearAutor(nombre, nacionalidad, fechaNacimiento)
+activate GA
+
+GA -> A : new Autor(nombre, nacionalidad, fechaNacimiento)
+activate A
+A --> GA : instancia de Autor
+deactivate A
+
+GA -> RA : guardar(Autor)
+activate RA
+RA --> GA : confirmación guardado
+deactivate RA
+
+GA --> Administrador : autorCreadoOK()
+deactivate GA
+
+@enduml

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar Eliminación - Librería Digital{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h1>Confirmar Eliminación</h1>
+    
+    <div style="background-color: #f8d7da; border: 2px solid #f5c6cb; border-radius: 8px; padding: 2rem; max-width: 600px; margin: 2rem auto;">
+        <p style="color: #721c24; font-size: 1.1rem; margin-bottom: 1.5rem;">
+            ¿Está seguro de que desea eliminar al siguiente autor?
+        </p>
+        
+        <div style="background-color: white; padding: 1.5rem; border-radius: 5px; margin-bottom: 1.5rem; border-left: 4px solid #e74c3c;">
+            <p style="margin: 0;"><strong>Nombre:</strong> {{ object.nombre }}</p>
+            <p style="margin: 0.5rem 0 0 0;"><strong>Nacionalidad:</strong> {{ object.nacionalidad }}</p>
+            <p style="margin: 0.5rem 0 0 0;"><strong>Fecha de Nacimiento:</strong> {{ object.fechaNacimiento|date:"d/m/Y" }}</p>
+        </div>
+        
+        <p style="color: #721c24; font-weight: 600; margin-bottom: 1.5rem;">
+            ⚠️ Esta acción no se puede deshacer.
+        </p>
+
+        <form method="POST" style="display: flex; gap: 1rem; justify-content: center;">
+            {% csrf_token %}
+            <button type="submit" class="btn" style="background-color: #e74c3c;">Sí, Eliminar</button>
+            <a href="{% url 'autor_detail' object.pk %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

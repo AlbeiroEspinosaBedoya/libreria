@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Librería Digital{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h1>Bienvenido a la Librería Digital</h1>
+    
+    <p>Explora nuestra amplia colección de libros y descubre a los autores más talentosos. Nuestra plataforma te permite buscar, descubrir y conocer más sobre tus lecturas favoritas.</p>
+    
+    <h2>¿Qué puedes hacer?</h2>
+    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+        <li><strong>Explorar Autores:</strong> Conoce a los autores y sus obras.</li>
+        <li><strong>Navegar Libros:</strong> Descubre libros por categoría y autor.</li>
+        <li><strong>Obtener Recomendaciones:</strong> Encuentra nuevas lecturas basadas en tus intereses.</li>
+    </ul>
+    
+    <h2>Acceso Rápido</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+        <div style="background-color: #ecf0f1; padding: 1.5rem; border-radius: 5px; border-left: 4px solid #3498db;">
+            <h3>📖 Libros</h3>
+            <p>Explora nuestra colección completa de libros.</p>
+            <a href="/libro/" class="btn">Ver Libros</a>
+        </div>
+        
+        <div style="background-color: #ecf0f1; padding: 1.5rem; border-radius: 5px; border-left: 4px solid #2ecc71;">
+            <h3>✍️ Autores</h3>
+            <p>Descubre los autores de nuestro catálogo.</p>
+            <a href="/autor/" class="btn" style="background-color: #2ecc71;">Ver Autores</a>
+        </div>
+    </div>
+    
+    <h2>Estadísticas</h2>
+    <p style="margin-top: 1rem;">
+        Acceso a miles de títulos de calidad en un solo lugar.
+    </p>
+</div>
+{% endblock %}

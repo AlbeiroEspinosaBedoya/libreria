@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ autor.nombre }} - Librería Digital{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h1>{{ autor.nombre }}</h1>
+    
+    <div style="background-color: #ecf0f1; border-radius: 8px; padding: 2rem; margin: 1.5rem 0;">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="font-weight: 600; color: #2c3e50;">Nacionalidad:</label>
+            <p style="margin-top: 0.5rem; font-size: 1.1rem;">{{ autor.nacionalidad }}</p>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="font-weight: 600; color: #2c3e50;">Fecha de Nacimiento:</label>
+            <p style="margin-top: 0.5rem; font-size: 1.1rem;">{{ autor.fechaNacimiento|date:"d \d\e F \d\e Y" }}</p>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="font-weight: 600; color: #2c3e50;">Fecha de Registro:</label>
+            <p style="margin-top: 0.5rem; font-size: 0.95rem; color: #7f8c8d;">{{ autor.fecha_creacion|date:"d/m/Y H:i" }}</p>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="font-weight: 600; color: #2c3e50;">Última Actualización:</label>
+            <p style="margin-top: 0.5rem; font-size: 0.95rem; color: #7f8c8d;">{{ autor.fecha_actualizacion|date:"d/m/Y H:i" }}</p>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+        <a href="{% url 'autor_edit' autor.pk %}" class="btn" style="background-color: #2ecc71;">Editar</a>
+        <a href="{% url 'autor_delete' autor.pk %}" class="btn" style="background-color: #e74c3c;">Eliminar</a>
+        <a href="{% url 'autor_list' %}" class="btn btn-secondary">Volver a la Lista</a>
+    </div>
+</div>
+{% endblock %}

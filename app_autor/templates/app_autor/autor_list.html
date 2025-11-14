@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} - Librería Digital{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h1>{{ titulo }}</h1>
+    
+    <div style="margin-bottom: 2rem;">
+        <a href="{% url 'autor_create' %}" class="btn">+ Crear Nuevo Autor</a>
+    </div>
+
+    {% if autores %}
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #34495e; color: white;">
+                        <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">Nombre</th>
+                        <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">Nacionalidad</th>
+                        <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">Fecha de Nacimiento</th>
+                        <th style="padding: 1rem; text-align: center; border: 1px solid #ddd;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for autor in autores %}
+                        <tr style="{% cycle 'background-color: white;' 'background-color: #ecf0f1;' %}">
+                            <td style="padding: 1rem; border: 1px solid #ddd;">
+                                <a href="{% url 'autor_detail' autor.pk %}" style="color: #3498db; text-decoration: none; font-weight: 600;">
+                                    {{ autor.nombre }}
+                                </a>
+                            </td>
+                            <td style="padding: 1rem; border: 1px solid #ddd;">{{ autor.nacionalidad }}</td>
+                            <td style="padding: 1rem; border: 1px solid #ddd;">{{ autor.fechaNacimiento|date:"d/m/Y" }}</td>
+                            <td style="padding: 1rem; border: 1px solid #ddd; text-align: center;">
+                                <a href="{% url 'autor_detail' autor.pk %}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem; background-color: #3498db;">Ver</a>
+                                <a href="{% url 'autor_edit' autor.pk %}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem; background-color: #2ecc71; margin: 0 0.5rem;">Editar</a>
+                                <a href="{% url 'autor_delete' autor.pk %}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem; background-color: #e74c3c; margin-left: 0.5rem;">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if is_paginated %}
+            <div style="margin-top: 2rem; text-align: center;">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1" class="btn btn-secondary">Primera</a>
+                    <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-secondary">Anterior</a>
+                {% endif %}
+                
+                <span style="margin: 0 1rem;">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+                
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" class="btn btn-secondary">Siguiente</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-secondary">Última</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% else %}
+        <div style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 5px; padding: 1.5rem; color: #856404;">
+            <p style="margin: 0;">No hay autores registrados aún. 
+                <a href="{% url 'autor_create' %}" style="color: #856404; font-weight: 600; text-decoration: underline;">Crear el primer autor</a>
+            </p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

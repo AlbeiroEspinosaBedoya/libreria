@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} - Librería Digital{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h1>{{ titulo }}</h1>
+    
+    <form method="POST" class="form-autor">
+        {% csrf_token %}
+        
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="{{ form.nombre.id_for_label }}">{{ form.nombre.label }}</label>
+            {{ form.nombre }}
+            {% if form.nombre.errors %}
+                <div class="error-messages" style="color: #e74c3c; margin-top: 0.5rem;">
+                    {{ form.nombre.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="{{ form.nacionalidad.id_for_label }}">{{ form.nacionalidad.label }}</label>
+            {{ form.nacionalidad }}
+            {% if form.nacionalidad.errors %}
+                <div class="error-messages" style="color: #e74c3c; margin-top: 0.5rem;">
+                    {{ form.nacionalidad.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="{{ form.fechaNacimiento.id_for_label }}">{{ form.fechaNacimiento.label }}</label>
+            {{ form.fechaNacimiento }}
+            {% if form.fechaNacimiento.errors %}
+                <div class="error-messages" style="color: #e74c3c; margin-top: 0.5rem;">
+                    {{ form.fechaNacimiento.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-actions" style="margin-top: 2rem; display: flex; gap: 1rem;">
+            <button type="submit" class="btn">{{ accion }} Autor</button>
+            <a href="{% url 'autor_list' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-grupo {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #bdc3c7;
+        border-radius: 4px;
+        font-size: 1rem;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+    }
+</style>
+{% endblock %}

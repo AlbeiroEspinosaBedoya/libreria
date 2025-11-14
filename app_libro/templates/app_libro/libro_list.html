@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} - Librería Digital{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h1>{{ titulo }}</h1>
+    
+    <div style="margin-bottom: 2rem;">
+        <a href="{% url 'libro_create' %}" class="btn">+ Crear Nuevo Libro</a>
+    </div>
+
+    {% if libros %}
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #34495e; color: white;">
+                        <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">Título</th>
+                        <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">Autor</th>
+                        <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">ISBN</th>
+                        <th style="padding: 1rem; text-align: right; border: 1px solid #ddd;">Precio</th>
+                        <th style="padding: 1rem; text-align: center; border: 1px solid #ddd;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for libro in libros %}
+                        <tr style="{% cycle 'background-color: white;' 'background-color: #ecf0f1;' %}">
+                            <td style="padding: 1rem; border: 1px solid #ddd;">
+                                <a href="{% url 'libro_detail' libro.pk %}" style="color: #3498db; text-decoration: none; font-weight: 600;">
+                                    {{ libro.titulo }}
+                                </a>
+                            </td>
+                            <td style="padding: 1rem; border: 1px solid #ddd;">
+                                <a href="{% url 'autor_detail' libro.autor.pk %}" style="color: #3498db; text-decoration: none;">
+                                    {{ libro.autor.nombre }}
+                                </a>
+                            </td>
+                            <td style="padding: 1rem; border: 1px solid #ddd;">{{ libro.isbn }}</td>
+                            <td style="padding: 1rem; border: 1px solid #ddd; text-align: right; font-weight: 600;">${{ libro.precio }}</td>
+                            <td style="padding: 1rem; border: 1px solid #ddd; text-align: center;">
+                                <a href="{% url 'libro_detail' libro.pk %}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem; background-color: #3498db;">Ver</a>
+                                <a href="{% url 'libro_update' libro.pk %}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem; background-color: #2ecc71; margin: 0 0.5rem;">Editar</a>
+                                <a href="{% url 'libro_delete' libro.pk %}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem; background-color: #e74c3c; margin-left: 0.5rem;">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if is_paginated %}
+            <div style="margin-top: 2rem; text-align: center;">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1" class="btn btn-secondary">Primera</a>
+                    <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-secondary">Anterior</a>
+                {% endif %}
+                
+                <span style="margin: 0 1rem;">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+                
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" class="btn btn-secondary">Siguiente</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-secondary">Última</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% else %}
+        <div style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 5px; padding: 1.5rem; color: #856404;">
+            <p style="margin: 0;">No hay libros registrados aún. 
+                <a href="{% url 'libro_create' %}" style="color: #856404; font-weight: 600; text-decoration: underline;">Crear el primer libro</a>
+            </p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

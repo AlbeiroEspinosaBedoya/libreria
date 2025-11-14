@@ -1,0 +1,24 @@
+@startuml
+actor Administrador
+
+participant "GestorLibros" as GL
+participant "Libro" as L
+database "RepositorioLibros" as RL
+
+Administrador -> GL : crearLibro(título, autor, precio, isbn)
+activate GL
+
+GL -> L : new Libro(título, autor, precio, isbn)
+activate L
+L --> GL : instancia de Libro
+deactivate L
+
+GL -> RL : guardar(Libro)
+activate RL
+RL --> GL : confirmación guardado
+deactivate RL
+
+GL --> Administrador : libroCreadoOK()
+deactivate GL
+
+@enduml

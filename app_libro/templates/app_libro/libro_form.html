@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} - Librería Digital{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h1>{{ titulo }}</h1>
+    
+    <form method="POST" class="form-libro">
+        {% csrf_token %}
+        
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="{{ form.titulo.id_for_label }}">{{ form.titulo.label }}</label>
+            {{ form.titulo }}
+            {% if form.titulo.errors %}
+                <div class="error-messages" style="color: #e74c3c; margin-top: 0.5rem;">
+                    {{ form.titulo.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="{{ form.autor.id_for_label }}">{{ form.autor.label }}</label>
+            {{ form.autor }}
+            {% if form.autor.errors %}
+                <div class="error-messages" style="color: #e74c3c; margin-top: 0.5rem;">
+                    {{ form.autor.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div class="form-group">
+                <label for="{{ form.precio.id_for_label }}">{{ form.precio.label }}</label>
+                {{ form.precio }}
+                {% if form.precio.errors %}
+                    <div class="error-messages" style="color: #e74c3c; margin-top: 0.5rem;">
+                        {{ form.precio.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.isbn.id_for_label }}">{{ form.isbn.label }}</label>
+                {{ form.isbn }}
+                {% if form.isbn.errors %}
+                    <div class="error-messages" style="color: #e74c3c; margin-top: 0.5rem;">
+                        {{ form.isbn.errors }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="{{ form.fecha_publicacion.id_for_label }}">{{ form.fecha_publicacion.label }}</label>
+            {{ form.fecha_publicacion }}
+            {% if form.fecha_publicacion.errors %}
+                <div class="error-messages" style="color: #e74c3c; margin-top: 0.5rem;">
+                    {{ form.fecha_publicacion.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="{{ form.descripcion.id_for_label }}">{{ form.descripcion.label }}</label>
+            {{ form.descripcion }}
+            {% if form.descripcion.errors %}
+                <div class="error-messages" style="color: #e74c3c; margin-top: 0.5rem;">
+                    {{ form.descripcion.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-actions" style="margin-top: 2rem; display: flex; gap: 1rem;">
+            <button type="submit" class="btn">{{ accion }} Libro</button>
+            <a href="{% url 'libro_list' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #bdc3c7;
+        border-radius: 4px;
+        font-size: 1rem;
+        font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+    }
+</style>
+{% endblock %}

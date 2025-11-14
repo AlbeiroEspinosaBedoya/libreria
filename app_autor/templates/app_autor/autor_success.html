@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Autor Creado - Librería Digital{% endblock %}
+
+{% block content %}
+<div class="content" style="text-align: center; padding: 3rem 2rem;">
+    <div style="background-color: #d4edda; border: 2px solid #28a745; border-radius: 8px; padding: 2rem; max-width: 500px; margin: 0 auto;">
+        <h1 style="color: #28a745; margin-bottom: 1rem;">✓ ¡Autor Creado Exitosamente!</h1>
+        
+        <p style="font-size: 1.1rem; color: #155724; margin-bottom: 2rem;">
+            El autor ha sido registrado correctamente en el sistema.
+        </p>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'autor_create' %}" class="btn">Crear Otro Autor</a>
+            <a href="{% url 'autor_list' %}" class="btn" style="background-color: #2ecc71;">Ver Todos los Autores</a>
+            <a href="/" class="btn btn-secondary">Ir al Inicio</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

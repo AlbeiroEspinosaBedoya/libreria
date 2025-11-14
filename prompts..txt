@@ -1,0 +1,5 @@
+En el directorio 'templates' implementa la plantilla 'base.html' usala para definir el estilo del sitio. En este mismo directorio 'templates' implementa la plantilla del sitio 'index.html' haz que herede de 'base.html' el estilo del sitio. Modifica el archivo 'url' del proyecto para que sea la página de inicio.
+
+a partir del diagrama de secuencia contenido en el archivo **crear_autor.puml** implementa este caso de uso en la app **app_autor**. Crea o modifica los modelos, plantillas, vistas, formularios, url y otros archivos necesarios para que sea funcional. Para los 'templates' usa la carpeta local de la 'app_autor', la cual, es **templates/app_autor**. Modifica los archivos del proyecto que sean necesarios.
+
+a partir del diagrama de secuencia contenido en el archivo **crear_libro.puml** implementa este caso de uso en la app **app_libro**. Crea o modifica los modelos, plantillas, vistas, formularios, url y otros archivos necesarios para que sea funcional. Para los 'templates' usa la carpeta local de la 'app_libro', la cual, es **templates/app_libro**. Modifica los archivos del proyecto que sean necesarios.
